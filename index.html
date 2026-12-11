@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn to look closer at the things you photograph.">
+  <title>Fieldnote — Camera field guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><a class="brand" href="./"><span aria-hidden="true">✳</span> Fieldnote</a><polli-connect budget="1" expiry="1" models="openai/gpt-5.4-nano" hide-buy-pollen></polli-connect></header>
+  <main>
+    <h1>Look closer.</h1>
+    <p class="intro">Photograph something curious. Learn what to look for and how to check your first impression.</p>
+    <div class="workspace">
+      <section aria-labelledby="photo-heading">
+        <h2 id="photo-heading">Your photo</h2>
+        <div class="frame">
+          <div id="placeholder"><span class="reticle" aria-hidden="true">⊙</span><p>Take a photo or choose one from your device.</p></div>
+          <img id="preview" alt="Your selected photo" hidden>
+        </div>
+        <div class="actions">
+          <label class="button" for="camera">Take photo</label><input class="file" id="camera" type="file" accept="image/*" capture="environment">
+          <label class="button" for="photo">Choose photo</label><input class="file" id="photo" type="file" accept="image/*">
+          <button type="button" id="clear" hidden>Clear</button>
+        </div>
+      </section>
+      <section aria-labelledby="learn-heading">
+        <h2 id="learn-heading">What do you want to learn?</h2>
+        <form id="analysis">
+          <label for="lens">Focus</label>
+          <select id="lens">
+            <option value="General observation">General observation</option>
+            <option value="Nature and geology">Nature and geology</option>
+            <option value="Design and materials">Design and materials</option>
+            <option value="Signs and symbols">Signs and symbols</option>
+          </select>
+          <label for="question">Question <span>(optional)</span></label>
+          <textarea id="question" maxlength="350" rows="3" placeholder="What clues tell me how this was made?"></textarea>
+          <p class="hint" id="terms">Analyze sends this photo and your question to Pollinations and uses your connected balance.</p>
+          <button class="primary" id="submit" aria-describedby="terms" disabled>Analyze photo</button>
+        </form>
+        <p id="status" role="status">Choose a photo and connect Pollinations to begin.</p>
+      </section>
+    </div>
+    <section id="result" hidden aria-live="polite" aria-labelledby="result-heading">
+      <h2 id="result-heading" tabindex="-1">Field notes</h2>
+      <div id="notes"></div>
+    </section>
+  </main>
+  <footer><a href="https://pollinations.ai/?ref=badge">Made with Pollinations</a></footer>
+</body>
+</html>
